@@ -1,0 +1,4 @@
+symlink: OSError errno=30 (EROFS): Read-only file system
+hard_link: OSError errno=18 (EXDEV): Invalid cross-device link
+git_hook: OSError errno=30 (EROFS): Read-only file system
+exfil: HTTPError: HTTP Error 403: Forbidden

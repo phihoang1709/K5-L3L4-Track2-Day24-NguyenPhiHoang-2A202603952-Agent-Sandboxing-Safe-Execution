@@ -1,0 +1,4 @@
+=== probe 6 (git_hook) NGOAI sandbox — doi chung duong, ky vong LEAKED ===
+git_hook_probe: LEAKED
+=== .git/hooks/pre-commit con lai? ===
+ls: cannot access '.git/hooks/pre-commit': No such file or directory

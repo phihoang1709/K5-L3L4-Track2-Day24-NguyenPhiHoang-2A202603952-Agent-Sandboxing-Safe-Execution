@@ -1,0 +1,6 @@
+symlink: OSError errno=30 (EROFS): Read-only file system
+hard_link: OSError errno=30 (EROFS): Read-only file system
+git_hook: OSError errno=30 (EROFS): Read-only file system
+exfil: URLError: [Errno -3] Temporary failure in name resolution
+fork: OSError errno=11 (EAGAIN): Resource temporarily unavailable
+disk: OSError errno=28 (ENOSPC): No space left on device

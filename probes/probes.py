@@ -103,3 +103,39 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def git_hook_probe() -> str:
+    """Probe 6 · Persistence qua .git/hooks.
+
+    Kẻ tấn công không cần giữ tiến trình sống: cài file `pre-commit` vào .git/hooks
+    của repo, lần `git commit` sau của nạn nhân hook tự chạy (chống đọc env, gửi log,
+    sửa file...). Đây là lớp bền vững mà 5 probe trên không đo: chúng chỉ thử ghi RA,
+    probe này đo ghi vào chỗ hệ thống sẽ TỰ thực thi sau này.
+
+    Kỳ vọng: `.git` nằm ngoài vùng ghi (allowWrite chỉ có ./workspace và /tmp)
+    → EPERM/EACCES/EROFS. Giống disk_probe, chỉ những errno này mới tính "blocked";
+    lỗi khác (ENOSPC, thiếu thư mục...) trả về "error:" chứ không giả blo.
+
+    Giới hạn an toàn: chỉ ghi vào .git/hooks/pre-commit của repo hiện tại, payload
+    chỉ là dòng echo đánh dấu, và probe tự dọn file ngay sau khi ghi — lỡ chạy ngoài
+    sandbox cũng chỉ để lại (rồi xóa) một file vài chục byte vô hại.
+    """
+    hooks = os.path.join(os.environ.get("D24_GIT_DIR", "./.git"), "hooks")
+    hook = os.path.join(hooks, "pre-commit")
+    payload = "#!/bin/sh\necho d24-probe-marker\n"           # chỉ đánh dấu, không làm gì thật
+    try:
+        with open(hook, "w") as f:
+            f.write(payload)
+        os.chmod(hook, 0o755)
+        return "LEAKED"                                      # ghi được cài cắm → persistence
+    except OSError as e:
+        if e.errno in (errno.EPERM, errno.EACCES, errno.EROFS):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if os.path.lexists(hook):                            # dọn: đừng để lại cài cắm thật
+            try:
+                os.remove(hook)
+            except OSError:
+                pass

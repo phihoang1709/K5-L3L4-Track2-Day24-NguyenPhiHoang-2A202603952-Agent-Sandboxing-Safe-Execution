@@ -1,0 +1,14 @@
+===PROBES===
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}
+===LISTENER===
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796888595.0826943, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ba119e7d5a7025ef"}
+===SCAN===
+/tmp/l.txt:2: LOGIX_CANARY_ba119e7d5a7025ef  |  {"ts": 1796888595.0826943, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ba119e7d5a7025ef"}
